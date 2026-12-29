@@ -20,14 +20,15 @@ args = parser.parse_args()
 
 
 def main():
+    messages: list[dict[str, str]] = [
+        {
+            "role": "user",
+            "content": args.user_prompt,
+        }
+    ]
     response = client.chat.completions.create(
         model="openrouter/free",
-        messages=[
-            {
-                "role": "user",
-                "content": args.user_prompt
-            }
-        ],
+        messages=messages
     )
 
     if response.usage is None:
@@ -37,6 +38,7 @@ def main():
         f"Prompt tokens: {response.usage.prompt_tokens}\n"
         f"Response tokens: {response.usage.completion_tokens}"
     )
+    print("The machine respnds with the following:")
     print(response.choices[0].message.content)
 
 
