@@ -16,6 +16,11 @@ parser.add_argument(
     type=str,
     help="Enter query to send to the vile machines."
 )
+parser.add_argument(
+    "--verbose",
+    action="store_true",
+    help="Allows for more detailed output."
+)
 args = parser.parse_args()
 
 
@@ -34,12 +39,15 @@ def main():
     if response.usage is None:
         raise RuntimeError("Response usage is None. Check API request status.")
 
-    print(
-        f"Prompt tokens: {response.usage.prompt_tokens}\n"
-        f"Response tokens: {response.usage.completion_tokens}"
-    )
     print("The machine respnds with the following:")
     print(response.choices[0].message.content)
+
+    if args.verbose:
+        print(f"User prompt: {args.user_prompt}")
+        print(
+            f"Prompt tokens: {response.usage.prompt_tokens}\n"
+            f"Response tokens: {response.usage.completion_tokens}"
+        )
 
 
 if __name__ == "__main__":
