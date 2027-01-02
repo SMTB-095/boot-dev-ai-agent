@@ -1,4 +1,5 @@
 import os
+from functions.check_path import check_path
 
 
 def get_content_info(target_dir: str, contents: list[str]) -> str:
@@ -20,14 +21,13 @@ def get_files_info(working_dir: str, dir: str = ".") -> str:
         target_directory: str = os.path.normpath(
             os.path.join(working_dir_absolute, dir)
         )
-        common_path: str = os.path.commonpath(
-            [working_dir_absolute, target_directory]
+        item_check: str | None = check_path(
+            working_dir_absolute,
+            target_directory
         )
-        if not os.path.isdir(target_directory):
-            return f'Error: "{dir}" is not a directory'
-        elif common_path != working_dir_absolute:
-            return (f'Error: Cannot list "{dir}" as it is outside the '
-                    'permitted directory')
+
+        if item_check is not None:
+            return item_check
 
         return get_content_info(target_directory, os.listdir(target_directory))
 

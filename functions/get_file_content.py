@@ -9,12 +9,12 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         target_directory: str = os.path.normpath(
             os.path.join(working_dir_absolute, file_path)
         )
-        item_check: str | None = check_path(
+        item_check_status: str | None = check_path(
             working_dir_absolute, target_directory, "file"
         )
 
-        if item_check is not None:
-            return item_check
+        if item_check_status is not None:
+            return item_check_status
 
         with open(target_directory, "r") as f:
             file_content_string: str = f.read(MAX_CHARS)
